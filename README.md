@@ -1,43 +1,44 @@
-# to-do-app# Simple To-Do App
+# TaskFlow — To-Do Web App
 
-A lightweight web application to add, complete, filter, and delete daily tasks.
+A minimal, zero-dependency To-Do app built with vanilla HTML, CSS, and JavaScript. Tasks persist in the browser using `localStorage` with support for filtering, inline editing, and clearing completed items.
 
-## Features
+## Live Features
 
-- Add new tasks
-- Mark tasks as completed or active
-- Edit and delete tasks
-- Filter by All, Active, and Completed
-- Save tasks in browser Local Storage
+- **Add tasks** via the input box (`Enter` or **Add** button)
+- **Complete tasks** with a checkbox toggle and strikethrough state
+- **Inline edit** any task (`Enter` or click outside to save, `Esc` to cancel)
+- **Filter views** for `All`, `Active`, and `Completed` tasks
+- **Task counter** showing remaining active items
+- **Clear Completed** button to remove finished tasks in one click
+- **Persistent storage** via `localStorage` (`simple_todo_app_tasks_v1`)
 
-## Tech Stack
+## Project Files
 
-- **HTML5 / CSS3** – Structure and styling
-- **JavaScript** – App logic and Local Storage
-- **Git & GitHub** – Version control and collaboration
+| File | Responsibility |
+| :--- | :--- |
+| `index.html` | Semantic markup, form controls, filter bar, and task list container |
+| `style.css` | Card layout, CSS variables, hover/completed states, and mobile breakpoints |
+| `script.js` | State management, DOM rendering, inline editing, and `localStorage` sync |
 
-## Developer Task Breakdown
+## Team Contributions
 
-### Developer 1 – UI & Layout (`index.html`, `style.css`)
-1. Create the HTML layout (header, task input form, filter buttons, task list container).
-2. Style the app with CSS for a clean, centered card layout.
-3. Add visual states for completed tasks (strikethrough, muted text) and hover effects.
-4. Ensure the layout is responsive on mobile and desktop screens.
+### Developer 1 — Structure & Styling
+- Built semantic layout in `index.html` (`#todo-form`, `.filters`, `#todo-list`)
+- Designed responsive card UI with CSS custom properties in `style.css`
+- Added completed task strikethrough, button hover states, and `@media` mobile rules
 
-### Developer 2 – Core App Logic (`script.js`)
-1. Implement adding new tasks via button click or pressing `Enter`.
-2. Implement marking tasks as complete/incomplete and deleting tasks.
-3. Add task filtering (`All`, `Active`, `Completed`).
-4. Sync task changes with `localStorage` so data persists after a page refresh.
+### Developer 2 — Core Functionality
+- Implemented add, toggle complete, delete, and filter logic in `script.js`
+- Added `localStorage` load/save helpers for persistence across refreshes
+- Built safe DOM rendering using `textContent` and live remaining task counter
 
-### Developer 3 – Testing, Polish & Docs (`README.md`, QA)
-1. Test all user flows (empty input validation, long task text, rapid toggles, refresh persistence).
-2. Add inline editing for existing tasks and a "Clear Completed" button.
-3. Review pull requests, resolve merge conflicts, and ensure consistent code formatting.
-4. Maintain `README.md` and deploy the final build (e.g., GitHub Pages or Vercel).
+### Developer 3 — Inline Edit, QA & Release
+- Added inline editing (`Enter` to save, `Esc` to cancel, blur handling)
+- Implemented **Clear Completed** action and empty-state messages per filter
+- Tested edge cases (empty inputs, refresh persistence, mobile view) and maintained documentation
 
-## Getting Started
+## Run Locally
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/your-username/simple-todo-app.git](https://github.com/your-username/simple-todo-app.git)
+```bash
+git clone [https://github.com/your-username/todo-app.git](https://github.com/your-username/todo-app.git)
+cd todo-app
