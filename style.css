@@ -1,25 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
 :root {
-  --bg-night: #071612;
-  --card-bg: rgba(11, 31, 25, 0.82);
-  --card-border: rgba(251, 191, 36, 0.26);
-  --surface: rgba(255, 255, 255, 0.05);
-  --surface-hover: rgba(255, 255, 255, 0.1);
-  --text-main: #fefce8;
-  --text-muted: #a7c4b8;
-  --crimson: #e11d48;
-  --crimson-deep: #9f1239;
-  --pine: #15803d;
-  --gold: #fbbf24;
-  --frost: #e0f2fe;
-  --holiday-gradient: linear-gradient(135deg, #e11d48 0%, #f59e0b 52%, #16a34a 100%);
-  --gold-gradient: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
-  --danger: #fb7185;
-  --danger-bg: rgba(225, 29, 72, 0.18);
-  --radius-lg: 24px;
-  --radius-md: 14px;
-  --radius-sm: 9px;
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --bg-muted: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --radius: 10px;
 }
 
 * {
@@ -29,27 +19,8 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-night);
-  background-image:
-    radial-gradient(circle at 12% 14%, rgba(225, 29, 72, 0.24) 0px, transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.2) 0px, transparent 36%),
-    radial-gradient(circle at 50% 95%, rgba(22, 163, 74, 0.24) 0px, transparent 45%),
-    radial-gradient(rgba(255, 255, 255, 0.22) 1.25px, transparent 1.25px),
-    radial-gradient(rgba(254, 240, 138, 0.16) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    68px 68px,
-    110px 110px;
-  background-position:
-    0% 0%,
-    0% 0%,
-    0% 0%,
-    0px 0px,
-    34px 28px;
-  animation: snowDrift 22s linear infinite;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.5;
   min-height: 100vh;
@@ -57,112 +28,32 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  overflow-x: hidden;
 }
 
-@keyframes snowDrift {
-  0% {
-    background-position:
-      0% 0%,
-      0% 0%,
-      0% 0%,
-      0px 0px,
-      34px 28px;
-  }
-  100% {
-    background-position:
-      0% 0%,
-      0% 0%,
-      0% 0%,
-      68px 272px,
-      -34px 220px;
-  }
-}
-
-/* Festive Card Container */
 .todo-app {
   width: 100%;
-  max-width: 600px;
-  background: var(--card-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
-  padding: 2.35rem;
-  box-shadow:
-    0 28px 60px -15px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 0 40px -12px rgba(251, 191, 36, 0.18);
-  position: relative;
+  max-width: 560px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
 }
 
-/* Candy-Cane & Gold Garland Top Strip */
-.todo-app::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 7px;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: repeating-linear-gradient(
-    -45deg,
-    #e11d48 0px,
-    #e11d48 12px,
-    #fefce8 12px,
-    #fefce8 22px,
-    #16a34a 22px,
-    #16a34a 34px,
-    #fbbf24 34px,
-    #fbbf24 44px
-  );
-  background-size: 62px 62px;
-  animation: garlandSlide 6s linear infinite;
-}
-
-@keyframes garlandSlide {
-  from { background-position: 0 0; }
-  to { background-position: 62px 0; }
-}
-
-/* Header */
 .app-header {
-  margin-bottom: 1.75rem;
-  text-align: center;
-  padding-top: 0.35rem;
+  margin-bottom: 1.5rem;
 }
 
 .app-header h1 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 2.25rem;
-  font-weight: 800;
+  font-size: 1.75rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  background: linear-gradient(120deg, #fefce8 0%, #fde68a 45%, #fda4af 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 12px rgba(251, 191, 36, 0.25));
-}
-
-.app-header h1::before {
-  content: "✦ ";
-  color: var(--gold);
-  font-size: 1.35rem;
-  vertical-align: middle;
-}
-
-.app-header h1::after {
-  content: " ✦";
-  color: var(--gold);
-  font-size: 1.35rem;
-  vertical-align: middle;
 }
 
 .subtitle {
   color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-top: 0.35rem;
-  font-weight: 500;
+  font-size: 0.925rem;
+  margin-top: 0.2rem;
 }
 
 .visually-hidden {
@@ -180,31 +71,26 @@ body {
 /* Add Task Form */
 .todo-form {
   display: flex;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
 }
 
 #todo-input {
   flex: 1;
-  padding: 0.85rem 1.15rem;
-  font-size: 0.96rem;
-  font-family: inherit;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-main);
-  background: rgba(5, 18, 14, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-md);
-  transition: all 0.25s ease;
-}
-
-#todo-input::placeholder {
-  color: #7da193;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 #todo-input:focus {
   outline: none;
-  border-color: var(--gold);
-  background: rgba(5, 18, 14, 0.95);
-  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+  background-color: var(--bg-card);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 #add-btn {
@@ -213,55 +99,43 @@ body {
   font-weight: 700;
   font-family: inherit;
   color: #ffffff;
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  border-radius: var(--radius-md);
+  background-color: var(--accent);
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 10px 22px -6px rgba(225, 29, 72, 0.65);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
 #add-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow: 0 14px 26px -6px rgba(251, 191, 36, 0.45);
+  background-color: var(--accent-hover);
 }
 
-#add-btn:active {
-  transform: translateY(0);
-}
-
-/* Filter & Meta Bar */
+/* Filter & Summary Bar */
 .controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.85rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
   font-size: 0.875rem;
 }
 
 .filters {
   display: flex;
   gap: 0.35rem;
-  background: rgba(5, 18, 14, 0.72);
-  padding: 0.32rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .filter-btn {
-  padding: 0.42rem 0.9rem;
-  font-size: 0.83rem;
-  font-weight: 600;
-  font-family: inherit;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--text-muted);
-  background: transparent;
-  border: none;
-  border-radius: 8px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -271,10 +145,10 @@ body {
 }
 
 .filter-btn.active {
-  color: #1a1205;
-  font-weight: 700;
-  background: var(--gold-gradient);
-  box-shadow: 0 4px 14px -2px rgba(251, 191, 36, 0.55);
+  color: var(--accent);
+  background-color: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.25);
+  font-weight: 600;
 }
 
 .meta {
@@ -286,63 +160,45 @@ body {
 }
 
 #clear-completed-btn {
-  padding: 0.36rem 0.78rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  font-family: inherit;
-  color: #fde68a;
-  background: var(--surface);
-  border: 1px solid rgba(251, 191, 36, 0.24);
-  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 #clear-completed-btn:hover {
-  color: #ffffff;
-  background: var(--danger-bg);
-  border-color: rgba(251, 113, 133, 0.55);
+  color: var(--danger);
+  background-color: var(--danger-bg);
+  border-color: rgba(220, 38, 38, 0.25);
 }
 
-/* Task List & Ornament Entry */
+/* Task List & Items */
 .todo-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-}
-
-@keyframes ornamentPop {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  gap: 0.55rem;
 }
 
 .todo-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 0.9rem 1.05rem;
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-left: 3px solid var(--gold);
-  border-radius: var(--radius-md);
-  animation: ornamentPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .todo-item:hover {
-  transform: translateX(4px);
-  background: var(--surface-hover);
-  border-color: rgba(251, 191, 36, 0.42);
-  border-left-color: var(--crimson);
-  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.55);
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
 }
 
 .todo-left {
@@ -353,77 +209,26 @@ body {
   min-width: 0;
 }
 
-/* Festive Star-Check Checkbox */
 .todo-checkbox {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 7px;
-  border: 2px solid rgba(251, 191, 36, 0.55);
-  background: rgba(5, 18, 14, 0.5);
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
   cursor: pointer;
   flex-shrink: 0;
-  position: relative;
-  transition: all 0.2s ease;
-}
-
-.todo-checkbox:hover {
-  border-color: var(--gold);
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
-}
-
-.todo-checkbox:checked {
-  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
-  border-color: #fde68a;
-  box-shadow: 0 0 14px rgba(34, 197, 94, 0.55);
-}
-
-.todo-checkbox:checked::after {
-  content: "✓";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: #fefce8;
 }
 
 .todo-text {
   font-size: 0.96rem;
   font-weight: 500;
   word-break: break-word;
-  transition: color 0.25s ease, opacity 0.25s ease;
-}
-
-.todo-item.completed {
-  opacity: 0.62;
-  border-left-color: #22c55e;
-  background: rgba(21, 128, 61, 0.1);
+  transition: color 0.15s ease;
 }
 
 .todo-item.completed .todo-text {
   text-decoration: line-through;
-  text-decoration-color: #fb7185;
-  text-decoration-thickness: 2px;
   color: var(--text-muted);
 }
 
-/* Inline Edit Input */
-.edit-input {
-  background: rgba(5, 18, 14, 0.92) !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--gold) !important;
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
-  font-family: inherit;
-}
-
-.edit-input:focus {
-  outline: none;
-}
-
-/* Action Buttons */
 .todo-actions {
   display: flex;
   gap: 0.45rem;
@@ -432,50 +237,42 @@ body {
 
 .edit-btn,
 .delete-btn {
-  padding: 0.35rem 0.68rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  font-family: inherit;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(5, 18, 14, 0.65);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
   color: var(--text-main);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .edit-btn:hover {
-  border-color: var(--gold);
-  color: #fde68a;
-  background: rgba(251, 191, 36, 0.14);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .delete-btn:hover {
-  border-color: rgba(251, 113, 133, 0.55);
-  background: var(--danger-bg);
-  color: #fda4af;
+  border-color: rgba(220, 38, 38, 0.35);
+  background-color: var(--danger-bg);
+  color: var(--danger);
 }
 
-/* Empty State */
 .empty-state {
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.95rem;
-  padding: 2.5rem 1rem;
-  border: 1px dashed rgba(251, 191, 36, 0.28);
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.9rem;
+  padding: 1.5rem 0.5rem;
 }
 
-/* Mobile Responsive */
-@media (max-width: 520px) {
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
   body {
-    padding: 1.5rem 0.75rem;
+    padding: 1rem 0.75rem;
   }
 
   .todo-app {
-    padding: 1.5rem;
-    border-radius: 18px;
+    padding: 1.25rem;
   }
 
   .todo-form {
@@ -488,14 +285,6 @@ body {
 
   .controls {
     flex-direction: column;
-    align-items: stretch;
-  }
-
-  .filters {
-    justify-content: center;
-  }
-
-  .meta {
-    justify-content: space-between;
+    align-items: flex-start;
   }
 }
