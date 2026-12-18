@@ -12,7 +12,7 @@
   --accent-2: #06b6d4; /* Cyan */
   --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #06b6d4 100%);
   --danger: #f43f5e;
-  --danger-bg: rgba(244, 63, 94, 0.15);
+  --danger-bg: rgba(255, 63, 94, 0.15);
   --radius-lg: 22px;
   --radius-md: 12px;
   --radius-sm: 8px;
