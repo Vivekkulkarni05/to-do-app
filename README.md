@@ -36,9 +36,3 @@ A minimal, zero-dependency To-Do app built with vanilla HTML, CSS, and JavaScrip
 - Added inline editing (`Enter` to save, `Esc` to cancel, blur handling)
 - Implemented **Clear Completed** action and empty-state messages per filter
 - Tested edge cases (empty inputs, refresh persistence, mobile view) and maintained documentation
-
-## Run Locally
-
-```bash
-git clone [https://github.com/your-username/todo-app.git](https://github.com/your-username/todo-app.git)
-cd todo-app
